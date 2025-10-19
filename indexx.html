@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Selection Tool</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(rgb(51, 51, 224), orange, red, violet);
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full screen height */
+}
+
+.selection-box {
+    
+    background-color:rgb(253, 255, 255, 0.3);
+    padding: 50px;
+    border-radius: 20px;
+    width: 30%;
+    height: 60vh; /* Make it same height as car image */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: black;
+}
+
+.car-display {
+    width: 50%;
+    height: 60vh; /* Match selection-box height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#car-image {
+    width: 90%;
+    height: auto;
+    max-height: 100%;
+}
+
+h1 {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+}
+
+select, button {
+    display: block;
+    width: 80%;
+    margin: 10px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+}
+
+button {
+    background-color: white;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background-color: rgb(46, 196, 46);
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CELLPHONE SELECTION</h1>
+        <div class="selection-box">
+            <label for="brand">Select Brand</label>
+            <select id="brand" onchange="updateModels()">
+                <option value="Iphone">Iphone</option>
+                <option value="ASUS">ASUS</option>
+            </select>
+
+            <label for="model">Select Model</label>
+            <select id="model" onchange="updatePriceAndImage()"></select>
+            <label for="quantity">Quantity:</label>
+            <select id="quantity" onchange="updatePriceAndImage()">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </select>
+
+            <h3>PRICE</h3>
+            <h2 id="price">0</h2>
+            <button onclick="printReceipt()">BUY</button>
+        </div>
+
+        <div class="car-display">
+            <img id="car-image" src="" alt="Car Image">
+        </div>
+    </div>
+
+    <script>
+        const cars = {
+            Iphone: {
+                iphone12: { price: 31990, image: "images/iphone12.webp" },
+                iphone13: { price: 28990, image: "images/iphone13.jpg" },
+                iphone14: { price: 13320, image: "images/iphone14.webp" },
+                iphone15: { price: 44990, image: "images/iphone15.webp" },
+                iphone16promax: { price: 69990, image: "images/iphone16.webp" }
+            },
+            ASUS: {
+                ROGversion3: { price: 10888, image: "images/rog3.jpg" },
+                ROGversion5: { price: 14020, image: "images/rog5.jpg" },
+                ROGversion6: { price: 29999, image: "images/rog6.jpg" },
+                ROGversion7: { price: 54995, image: "images/rog7.webp" },
+                ROGversion8: { price: 34995, image: "images/rog8.jpeg" }
+            }
+        };
+
+        function updateModels() {
+            let brand = document.getElementById("brand").value;
+            let modelSelect = document.getElementById("model");
+            modelSelect.innerHTML = "";
+
+            Object.keys(cars[brand]).forEach( model => {
+                let option = document.createElement("option");
+                option.value = model;
+                option.textContent = model;
+                modelSelect.appendChild(option);
+            });
+
+            updatePriceAndImage();
+        }
+
+        function updatePriceAndImage() {
+            let brand = document.getElementById("brand").value;
+            let model = document.getElementById("model").value;
+            let quantity = parseInt(document.getElementById("quantity").value);
+            
+            let price = cars[brand][model].price * quantity;
+            let imageSrc = cars[brand][model].image;
+
+            document.getElementById("price").textContent = price;
+            document.getElementById("car-image").src = imageSrc;
+        }
+
+        function updatePrice() {
+            updatePriceAndImage();
+        }
+
+        function printReceipt() {
+            let brand = document.getElementById("brand").value;
+            let model = document.getElementById("model").value;
+            let quantity = document.getElementById("quantity").value;
+            let price = document.getElementById("price").textContent;
+            
+            
+        }
+
+        // Ensure script runs after page loads
+        window.onload = updateModels;
+    </script>
+</body>
+</html>
